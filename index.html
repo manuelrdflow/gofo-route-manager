@@ -15,15 +15,31 @@
 .welcome-hit-cta{left:13%;top:75.2%;width:76%;height:8.5%;border-radius:40px;}
 .welcome-hit-skip{left:27%;top:84.7%;width:46%;height:5.5%;}
 @media(min-aspect-ratio:2/3){.welcome-poster{height:100dvh;width:66.6667dvh;}}
+
+.welcome-fallback{background:radial-gradient(ellipse at 80% 10%,#063c59 0%,#07182b 38%,#030b17 78%);border:1px solid #174766;border-radius:0;overflow:hidden;}
+.welcome-fallback-copy{display:none;position:absolute;inset:9% 7% 25%;color:#f4f8ff;font-family:system-ui,sans-serif;}
+.welcome-fallback .welcome-fallback-copy{display:block;}
+.welcome-fallback-brand{font-size:clamp(27px,6vw,40px);font-weight:900;letter-spacing:.12em;}
+.welcome-fallback-tag{color:#54dfff;font-size:clamp(9px,2vw,13px);letter-spacing:.24em;font-weight:800;margin-top:8px;}
+.welcome-fallback-copy h2{font-size:clamp(36px,8vw,54px);line-height:1.02;margin:22vh 0 14px;font-weight:900;letter-spacing:-.05em;}
+.welcome-fallback-copy h2 span{color:#25c8ef;}
+.welcome-fallback-copy p{font-size:clamp(15px,3.8vw,19px);line-height:1.5;color:#c1d0df;max-width:95%;}
+.welcome-fallback-features{position:absolute;bottom:0;color:#58dff7;font-size:clamp(9px,2vw,12px);font-weight:800;letter-spacing:.06em;}
+.welcome-fallback-buttons{display:none;position:absolute;left:7%;right:7%;bottom:7%;gap:14px;flex-direction:column;align-items:center;}
+.welcome-fallback .welcome-fallback-buttons{display:flex;}
+.welcome-fallback-buttons button:first-child{width:100%;height:64px;border:0;border-radius:18px;background:linear-gradient(100deg,#20c9ed,#1789ff);color:#03101f;font-size:17px;font-weight:900;letter-spacing:.04em;}
+.welcome-fallback-buttons button:last-child{border:0;background:transparent;color:#c7d7e8;font-size:14px;font-weight:800;padding:12px;}
+.welcome-fallback .welcome-hit{display:none;}
 </style></head><body>
 <div class="welcome" id="welcomeScreen" role="dialog" aria-label="Bienvenido a NEXT BRAND">
- <div class="welcome-poster">
-  <img src="nb-welcome.webp?v=1" alt="NEXT BRAND Delivery Operations Hub: conductor, vehículo y servicios de reparto">
+ <div class="welcome-poster" id="welcomePoster">
+  <img src="nb-welcome.webp?v=1" alt="" onerror="this.style.display='none';document.getElementById('welcomePoster').classList.add('welcome-fallback')">
+  <div class="welcome-fallback-copy"><div class="welcome-fallback-brand">NEXT BRAND</div><div class="welcome-fallback-tag">DELIVERY OPERATIONS HUB</div><h2>Cada entrega.<br><span>Bajo tu control.</span></h2><p>Organiza tus rutas, sigue tu ubicación y controla cada paquete desde un solo lugar.</p><div class="welcome-fallback-features">RUTAS INTELIGENTES&nbsp; · &nbsp;GPS&nbsp; · &nbsp;CONTROL DE GASTOS</div></div>
   <button class="welcome-hit welcome-hit-cta" aria-label="Iniciar mi jornada" onclick="enterOperations()"></button>
   <button class="welcome-hit welcome-hit-skip" aria-label="Saltar introducción" onclick="enterOperations()"></button>
+  <div class="welcome-fallback-buttons"><button onclick="enterOperations()">INICIAR MI JORNADA&nbsp; →</button><button onclick="enterOperations()">SALTAR INTRODUCCIÓN</button></div>
  </div>
 </div>
-
 <header><div class="top"><div><h1>NEXT BRAND</h1><p>SMARTER DELIVERIES · TOTAL CONTROL</p></div><span class="live" id="routeState">● LISTO PARA RUTA</span></div></header>
 <main>
 <section class="hub">
